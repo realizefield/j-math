@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SQ04 √の中を簡単にする 【導入】</title>
+
+<!-- KaTeX(ローカル配置) -->
+<link rel="stylesheet" href="../lib/katex/katex.min.css">
+<script defer src="../lib/katex/katex.min.js"></script>
+<script defer src="../lib/katex/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{
+    delimiters:[
+      {left:'$$',right:'$$',display:true},
+      {left:'$',right:'$',display:false}
+    ],
+    throwOnError:false
+  });"></script>
+
+<style>
+:root{--primary:#15803d;--primary-light:#dcfce7;--accent:#e8372d;--accent-light:#fff1f0;--success:#16a34a;--success-light:#dcfce7;--warn:#d97706;--warn-light:#fffbeb;--bg:#f0fdf4;--card:#ffffff;--border:#bbf7d0;--text:#1e293b;--text-sub:#64748b;--radius:12px;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'BIZ UDPGothic','BIZ UDP Gothic','Meiryo',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding-bottom:60px;}
+.g-container{max-width:760px;margin:0 auto;padding:22px 15px 60px;}
+.page-header{background:var(--primary);color:#fff;padding:16px 20px 12px;text-align:center;box-shadow:0 3px 10px rgba(21,128,61,.25);}
+.page-header .unit-code{font-size:.8em;opacity:.8;letter-spacing:.1em;margin-bottom:3px;}
+.page-header h1{font-size:clamp(.98em,3vw,1.38em);font-weight:700;margin:0;line-height:1.4;}
+.step-nav{display:flex;align-items:center;justify-content:center;padding:9px 6px;background:var(--card);border-bottom:1px solid var(--border);flex-wrap:nowrap;overflow-x:auto;position:sticky;top:0;z-index:10;gap:1px;}
+.step-item{display:flex;align-items:center;gap:3px;font-size:clamp(.62em,1.6vw,.78em);color:#94a3b8;white-space:nowrap;padding:2px 4px;}
+.step-item a{color:inherit;text-decoration:none;}
+.step-item a:hover{color:var(--primary);}
+.step-item.active{color:var(--primary);font-weight:700;}
+.step-circle{width:19px;height:19px;border-radius:50%;font-size:.68em;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.step-item.active .step-circle{background:var(--primary);color:#fff;box-shadow:0 0 0 2px var(--primary-light);}
+.step-item:not(.active) .step-circle{background:#94a3b8;color:#fff;}
+.step-arrow{color:#cbd5e1;font-size:.9em;padding:0;}
+.sec{font-size:1.02em;font-weight:700;color:var(--primary);border-left:4px solid var(--primary);padding-left:11px;margin-bottom:13px;margin-top:24px;}
+.sec:first-of-type{margin-top:0;}
+.rule-box{background:linear-gradient(135deg,#f0fdf4,#dcfce7);border:2px solid var(--primary);border-radius:14px;padding:13px 16px;margin-bottom:14px;}
+.rule-box .rtitle{font-size:.83em;font-weight:700;color:var(--primary);margin-bottom:9px;}
+.rule-box .rbody{font-size:.92em;line-height:2.3;}
+.warn-box{background:#fff7ed;border:2px solid var(--accent);border-radius:14px;padding:13px 16px;margin-bottom:14px;}
+.warn-box .rtitle{font-size:.83em;font-weight:700;color:var(--accent);margin-bottom:9px;}
+.warn-box .rbody{font-size:.92em;line-height:2.3;}
+.formula-box{background:linear-gradient(135deg,#f0fdf4,#dcfce7);border:2px solid var(--success);border-radius:14px;padding:13px 16px;margin-bottom:14px;text-align:center;font-size:1.05em;font-weight:700;line-height:2.5;}
+.formula-box .ftitle{font-size:.83em;font-weight:700;color:var(--success);margin-bottom:9px;text-align:left;}
+.pop-note{background:#fff7ed;border:1.5px dashed #fb923c;border-radius:10px;padding:9px 13px;font-size:.87em;color:#9a3412;font-weight:700;margin-top:10px;margin-bottom:14px;line-height:1.8;}
+.pop-note::before{content:"💡 ";}
+.ex-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:10px 0;}
+.ex-item{background:#fff;border:1.5px solid #93c5fd;border-radius:8px;padding:8px 4px;font-size:.86em;font-weight:700;text-align:center;color:#1d4ed8;}
+.ex-card{background:var(--card);border:1.5px solid var(--border);border-radius:var(--radius);margin-bottom:13px;overflow:hidden;}
+.ex-head{background:var(--primary);color:#fff;padding:7px 15px;font-size:.83em;font-weight:700;}
+.ex-body{padding:13px 16px;}
+.sr{display:flex;align-items:flex-start;gap:9px;padding:9px 12px;border-radius:8px;margin-bottom:7px;font-size:.88em;font-weight:700;line-height:2.1;}
+.sr.y{background:var(--warn-light);border:1.5px solid var(--warn);}
+.sr.b{background:var(--primary-light);border:1.5px solid var(--primary);}
+.sr.r{background:var(--accent-light);border:1.5px solid var(--accent);}
+.sr.g{background:var(--success-light);border:1.5px solid var(--success);}
+.sl{font-size:.68em;font-weight:700;border-radius:5px;padding:2px 7px;white-space:nowrap;flex-shrink:0;margin-top:4px;}
+.sl.y{background:var(--warn);color:#fff;}
+.sl.b{background:var(--primary);color:#fff;}
+.sl.r{background:var(--accent);color:#fff;}
+.sl.g{background:var(--success);color:#fff;}
+.ans-box{background:var(--primary-light);border:2px solid var(--primary);border-radius:9px;padding:11px 14px;margin-top:9px;font-size:1.05em;font-weight:700;color:var(--primary);text-align:center;line-height:2;}
+.sum-box{background:var(--warn-light);border:2px solid var(--warn);border-radius:var(--radius);padding:14px 17px;margin-bottom:22px;font-size:.93em;line-height:2.1;}
+.sum-box .st{font-weight:700;color:var(--warn);margin-bottom:7px;}
+.sum-box ul{padding-left:17px;}
+.sum-box li{margin-bottom:3px;}
+.sum-box strong{color:var(--primary);}
+.split-vis{background:#fff;border:2px dashed var(--primary);border-radius:10px;padding:12px;margin:10px 0;text-align:center;font-size:1.05em;line-height:2.4;font-weight:700;}
+.ft-wrap{display:flex;justify-content:center;margin:4px 0 12px;}
+.ft-box{background:#fff;border:2px solid var(--primary);border-radius:10px;padding:12px 26px;font-family:'Courier New',monospace;font-size:1.12em;line-height:1.85;color:var(--text);text-align:left;white-space:pre;box-shadow:0 2px 6px rgba(21,128,61,.12);}
+.note-box{background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:10px;padding:11px 15px;font-size:.87em;line-height:1.9;color:var(--text-sub);margin-bottom:14px;}
+.note-box strong{color:var(--text);}
+.nav-btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;margin-top:26px;}
+.btn-nav{font-family:'BIZ UDPGothic','BIZ UDP Gothic',sans-serif;font-size:.93em;font-weight:700;padding:11px 24px;border-radius:50px;border:none;cursor:pointer;text-decoration:none;display:inline-block;transition:transform .15s,box-shadow .15s;}
+.btn-nav:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,.15);}
+.btn-f{background:var(--primary);color:#fff;}
+.btn-b{background:#f1f5f9;color:var(--text-sub);}
+.btn-h{background:#dcfce7;color:#15803d;font-size:.83em;padding:9px 18px;}
+@media (max-width:600px){.ex-grid{grid-template-columns:repeat(3,1fr);}.ft-box{padding:10px 16px;font-size:1.02em;}}
+</style>
+</head>
+<body>
+<div class="page-header">
+  <div class="unit-code">SQ04</div>
+  <h1>√の中を簡単にする<br><small style="font-size:.75em;opacity:.85;">素因数分解で a√b の形にしよう</small></h1>
+</div>
+<nav class="step-nav">
+  <div class="step-item active"><span class="step-circle">①</span><span>導入</span></div>
+  <span class="step-arrow">›</span>
+  <div class="step-item"><span class="step-circle">②</span><a href="example.html">例題</a></div>
+  <span class="step-arrow">›</span>
+  <div class="step-item"><span class="step-circle">③</span><a href="drill.html">演習</a></div>
+  <span class="step-arrow">›</span>
+  <div class="step-item"><span class="step-circle">④</span><a href="check.html">確認</a></div>
+</nav>
+<main class="g-container">
+
+<div class="sec">① 同じ値なのに，見た目が違う？</div>
+<div class="rule-box">
+  <div class="rtitle">📌 $\sqrt{12}$ と $2\sqrt{3}$ を比べてみよう</div>
+  <div class="rbody">
+    $\sqrt{12} \approx 3.464$<br>
+    $2\sqrt{3} \approx 2 \times 1.732 = 3.464$<br>
+    <strong>同じ値なのに，見た目がまったく違う！</strong>
+  </div>
+</div>
+<div class="pop-note">
+  数学では，ルートの中はできるだけ小さい数にするのが基本のマナー。$\sqrt{12}$ より $2\sqrt{3}$ の方が「簡単な形」！
+</div>
+
+<div class="sec">② $\sqrt{12}$ が $2\sqrt{3}$ になる仕組み</div>
+<div class="rule-box">
+  <div class="rtitle">📌 SQ03で学んだこと</div>
+  <div class="rbody">
+    $\sqrt{a} \times \sqrt{b} = \sqrt{ab}$ でした。これを<strong>逆向きに</strong>使います。
+  </div>
+</div>
+<div class="formula-box">
+  <div class="ftitle">📌 重要公式</div>
+  $$\sqrt{a^2 \times b} = a\sqrt{b}$$
+  <span style="font-size:.82em;color:var(--text-sub);font-weight:400;">（ただし $a > 0$，$b \geq 0$）</span>
+</div>
+<div class="rule-box">
+  <div class="rtitle">📌 言葉でいうと</div>
+  <div class="rbody">
+    ルートの中に「<strong>2乗の数</strong>」が隠れていたら，その数だけルートの<strong>外に出せる</strong>！<br>
+    では，その「隠れた2乗」を見つけるにはどうすればいいでしょうか。
+  </div>
+</div>
+
+<div class="sec">③ 見つけ方は「素因数分解」が確実</div>
+<div class="rule-box">
+  <div class="rtitle">📌 素因数分解とは</div>
+  <div class="rbody">
+    数を，<strong>素数（それ以上分けられない数）だけの積</strong>に分けることです。<br>
+    √の中の数を素因数分解すると，「同じ数が2個ペア」になっている部分が必ず見えてきます。<strong>このペアが，外に出せる「隠れた2乗」</strong>です。
+  </div>
+</div>
+<div class="rule-box">
+  <div class="rtitle">📌 手順はいつも同じ4ステップ</div>
+  <div class="rbody">
+    <strong>①</strong> √の中の数を，素数で割り続けて素因数分解する（筆算を使う）<br>
+    <strong>②</strong> 同じ数が2個ペアになっている部分を探す<br>
+    <strong>③</strong> ペア1組につき，その数を1個だけ√の外に出す<br>
+    <strong>④</strong> ペアになれずに1個だけ余った数は，そのまま√の中に残す
+  </div>
+</div>
+<div class="note-box">
+  注）<strong>素数</strong>とは，1と自分自身以外に約数をもたない数のことです。<br>
+  （例）3 → 約数は1と3　　11 → 約数は1と11　　17 → 約数は1と17<br>
+  素因数分解では，2・3・5・7・11…という素数で，小さい方から順に割っていきます。
+</div>
+<div class="pop-note">
+  実際にやるときは，<strong>2 → 3 → 5 → 7</strong> の順に割ってみると，ほとんどの問題はそれで解けます。この4つの数で割れなくなったら，そこでストップ！
+</div>
+
+<div class="sec">④ 例題①：$\sqrt{12}$ を素因数分解で解く</div>
+<div class="ex-card">
+  <div class="ex-head">$\sqrt{12}$ を素因数分解で簡単にする</div>
+  <div class="ex-body">
+    <div class="ft-wrap"><pre class="ft-box">2 ) 12
+2 )  6
+     3</pre></div>
+    <div class="sr y"><span class="sl y">①分解</span><div>筆算より，$12 = 2 \times 2 \times 3 = 2^2 \times 3$</div></div>
+    <div class="sr b"><span class="sl b">②ペア</span><div>$2^2$（2が2個）が見つかった。$3$ は1個だけ余る</div></div>
+    <div class="sr g"><span class="sl g">③外に出す</span><div>$\sqrt{12} = \sqrt{2^2 \times 3} = \sqrt{2^2} \times \sqrt{3}$</div></div>
+    <div class="sr r"><span class="sl r">④仕上げ</span><div>$\sqrt{2^2} = 2$ なので，$\sqrt{2^2} \times \sqrt{3} = 2\sqrt{3}$</div></div>
+    <div class="ans-box">$\sqrt{12} = 2\sqrt{3}$</div>
+  </div>
+</div>
+
+<div class="sec">⑤ 例題②：$\sqrt{18}$ を素因数分解で解く</div>
+<div class="ex-card">
+  <div class="ex-head">$\sqrt{18}$ を素因数分解で簡単にする</div>
+  <div class="ex-body">
+    <div class="ft-wrap"><pre class="ft-box">2 ) 18
+3 )  9
+     3</pre></div>
+    <div class="sr y"><span class="sl y">①分解</span><div>筆算より，$18 = 2 \times 3 \times 3 = 2 \times 3^2$</div></div>
+    <div class="sr b"><span class="sl b">②ペア</span><div>$3^2$（3が2個）が見つかった。$2$ は1個だけ余る</div></div>
+    <div class="sr g"><span class="sl g">③外に出す</span><div>$\sqrt{18} = \sqrt{3^2 \times 2} = \sqrt{3^2} \times \sqrt{2}$</div></div>
+    <div class="sr r"><span class="sl r">④仕上げ</span><div>$\sqrt{3^2} = 3$ なので，$\sqrt{3^2} \times \sqrt{2} = 3\sqrt{2}$</div></div>
+    <div class="ans-box">$\sqrt{18} = 3\sqrt{2}$</div>
+  </div>
+</div>
+
+<div class="sec">⑥ 例題③：ペアが2組になる場合（$\sqrt{144}$）</div>
+<div class="ex-card">
+  <div class="ex-head">$\sqrt{144}$ を素因数分解で簡単にする</div>
+  <div class="ex-body">
+    <div class="ft-wrap"><pre class="ft-box">2 ) 144
+2 )  72
+2 )  36
+2 )  18
+3 )   9
+      3</pre></div>
+    <div class="sr y"><span class="sl y">①分解</span><div>筆算より，$144 = 2^4 \times 3^2$</div></div>
+    <div class="sr b"><span class="sl b">②ペア</span><div>$2^4 = 2^2 \times 2^2$ と $3^2$ ── ペアが<strong>2組</strong>できる。余りはなし</div></div>
+    <div class="sr g"><span class="sl g">③外に出す</span><div>ペアごとに1個ずつ外に出す → $2 \times 2 \times 3 = 12$</div></div>
+    <div class="ans-box">$\sqrt{144} = 12$（√がとれて整数になる）</div>
+  </div>
+</div>
+<div class="pop-note">
+  ペアが余りなくすべて外に出せると，ルートが消えて整数になります。これは「$144$ 自体が平方数だった」ということです。
+</div>
+
+<div class="sec">⑦ 数が大きくても迷わない</div>
+<div class="warn-box">
+  <div class="rtitle">❗ 「勘」で平方数を探すと，やり直しになることがある</div>
+  <div class="rbody">
+    もし $\sqrt{72}$ を，見た感じで小さい平方数 $4$ を使って分けると…<br>
+    $\sqrt{72} = \sqrt{4 \times 18} = 2\sqrt{18}$ ← まだ $\sqrt{18}$ の中に $9$ が隠れていて，もう一度やり直しになる。
+  </div>
+</div>
+<div class="rule-box">
+  <div class="rtitle">📌 素因数分解なら，1回の筆算で全部見つかる</div>
+  <div class="rbody">
+    どんな数も，素数で割り続ければ必ず「これ以上割れない」形にたどり着きます。<strong>勘で探す必要がなく，やり直しも起きません。</strong>
+  </div>
+</div>
+<div class="ex-card">
+  <div class="ex-head">$\sqrt{72}$ を素因数分解で簡単にする</div>
+  <div class="ex-body">
+    <div class="ft-wrap"><pre class="ft-box">2 ) 72
+2 ) 36
+2 ) 18
+3 )  9
+     3</pre></div>
+    <div class="sr y"><span class="sl y">①分解</span><div>筆算より，$72 = 2^3 \times 3^2 = (2^2 \times 2) \times 3^2$</div></div>
+    <div class="sr b"><span class="sl b">②ペア</span><div>$2^2$ と $3^2$ がペア。$2$ が1個だけ余る</div></div>
+    <div class="sr g"><span class="sl g">③外に出す</span><div>ペアの $2^2$ と $3^2$ → $2 \times 3 = 6$ が外に出る</div></div>
+    <div class="sr r"><span class="sl r">④仕上げ</span><div>余った $2$ はそのまま中に残る</div></div>
+    <div class="ans-box">$\sqrt{72} = 6\sqrt{2}$</div>
+  </div>
+</div>
+
+<div class="sec">このセクションのまとめ</div>
+<div class="sum-box">
+  <div class="st">📌 まとめ</div>
+  <ul>
+    <li>$\sqrt{a^2 \times b} = a\sqrt{b}$ ── ルートの中の「2個ペア」は外に出せる</li>
+    <li>ペアを見つける確実な方法は<strong>素因数分解</strong>（素数で割り続ける筆算）</li>
+    <li>手順はいつも同じ：<strong>①分解 → ②ペアを探す → ③外に出す → ④余りは中に残す</strong></li>
+    <li>ペアが余りなく全部出せると，√がとれて<strong>整数</strong>になる</li>
+    <li>数が大きくても，勘で探さず素因数分解すれば必ず解ける</li>
+  </ul>
+</div>
+
+<p style="text-align:center;margin-top:1.5rem;color:var(--primary);font-weight:bold">
+次は，例題でやり方を1つずつ確認してみましょう！
+</p>
+
+<div class="nav-btns">
+  <a href="../gamba_chugaku.html" class="btn-nav btn-h">🏠 単元一覧へ</a>
+  <a href="example.html" class="btn-nav btn-f">② 例題へ →</a>
+</div>
+</main>
+
+<script src="../gamba_support.js"></script>
+<script src="https://realizefield.github.io/gamba-kounin-seito/gamba-ai.js" defer></script>
+</body>
+</html>
