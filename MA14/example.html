@@ -338,8 +338,8 @@ details[open] .answer-summary .toggle-icon { transform: rotate(90deg); }
             </div>
             <div style="font-size:.9em; line-height:2;">
               <div>① 5.0 → <span style="font-weight:700; color:var(--success);">5.00</span> と書く</div>
-              <div>② 0−4 → くり下がり → 10−4＝6</div>
-              <div>③ 0（くり下がり後）−3 → くり下がり → 10−3＝6（修正→9−3）※要筆算</div>
+              <div>② 0−4 はひけない → 一の位の5から順にくり下げる（5→4、小数第1位 10→9、小数第2位 10）</div>
+              <div>③ 小数第2位 10−4＝6、小数第1位 9−3＝6、一の位 4−2＝2</div>
               <div>④ 答え：<strong style="color:var(--accent);">2.66</strong></div>
             </div>
           </div>
@@ -379,5 +379,8 @@ function checkExD(num, ans) {
 </script>
 <script src="../gamba_support.js"></script>
 <script src="https://realizefield.github.io/gamba-kounin-seito/gamba-ai.js" defer></script>
+<!-- vx-pop -->
+<script src="vx_data.js?v=1"></script>
+<script src="../lib/vx-pop.js?v=1"></script>
 </body>
 </html>
