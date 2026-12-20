@@ -187,6 +187,7 @@ function exampleBlock(el,title,qtext,steps){
   el.querySelector('.reset').onclick=()=>{box.innerHTML='';n=0;nb.style.display='';show();};
 }
 
+window.__VXEX=[];(function(o){exampleBlock=function(el,t,q,s){o(el,t,q,s);window.__VXEX.push({el:el,t:t,q:q,s:s});};})(exampleBlock);
 /* ========== 問題（4択）グループ ========== */
 function group(el,label,cls,probs,opts){
   opts=opts||{};probs.forEach(p=>ALLP.push(p));
@@ -1170,5 +1171,8 @@ function boxHtml(el,html,cls){el.insertAdjacentHTML('beforeend',`<div class="box
 })();
 
 </script>
+<!-- vx-pop -->
+<script src="heikosen-voice/vx_heiko_data.js?v=1"></script>
+<script src="heikosen-voice/vx-heiko.js?v=1"></script>
 </body>
 </html>
